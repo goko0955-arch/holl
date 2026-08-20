@@ -1,5 +1,5 @@
 from flask import Flask, render_template, abort
-from prices import get_prices
+from .prices import get_prices
 
 
 app = Flask(
