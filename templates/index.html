@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Будівельні роботи у Шептицькому</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Розцінки на будівельні роботи та ремонт у м. Шептицький</h1>
+
+        <!-- ПОШУК -->
+
+        <div class="search-box">
+
+            <label for="search">
+            Пошук за всіма назвами робіт
+        </label>
+
+            <div class="input-wrapper">
+                <span>🔍</span>
+
+                <input type="text" id="search" placeholder="Почніть вводити назву роботи..." autocomplete="off">
+            </div>
+
+        </div>
+
+
+        <!-- КАТЕГОРІЇ -->
+
+        <div id="categories">
+
+            {% for category in categories %}
+
+            <section class="category">
+
+                <div class="category-title">
+
+                    <span class="category-icon">
+                    {{ category.icon }}
+                </span>
+
+                    <h2>
+                        {{ category.title }}
+                    </h2>
+
+                </div>
+
+
+                <div class="works-grid">
+
+                    {% for work in category.works %}
+
+                    <a class="work" href="{{ url_for('work', work_name=work) }}" data-name="{{ work|lower }}">
+                        <span class="arrow">»</span>
+                        <span>{{ work }}</span>
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- НІЧОГО НЕ ЗНАЙДЕНО -->
+
+        <div id="no-results">
+            😕 За вашим запитом нічого не знайдено.
+        </div>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

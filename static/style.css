@@ -1,0 +1,414 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #f7f7f7;
+    color: #17324d;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: min(730px, calc(100% - 30px));
+    margin: 0 auto;
+    padding: 15px 0 50px;
+}
+
+
+/* =========================
+   ЗАГОЛОВОК
+========================= */
+
+h1 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0 0 18px;
+}
+
+
+/* =========================
+   ПОШУК
+========================= */
+
+.search-box {
+    width: 100%;
+    background: #eef7fc;
+    border: 1px solid #c9d1d6;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 23px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.search-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 11px;
+}
+
+.input-wrapper {
+    width: 100%;
+    height: 40px;
+    background: white;
+    border: 1px solid #c9c9c9;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.input-wrapper span {
+    flex-shrink: 0;
+    font-size: 17px;
+    opacity: 0.55;
+}
+
+.input-wrapper input {
+    border: 0;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 8px;
+    font-size: 16px;
+    color: #17324d;
+    background: transparent;
+}
+
+.input-wrapper input::placeholder {
+    color: #999;
+}
+
+
+/* =========================
+   КАТЕГОРІЯ
+========================= */
+
+.category {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #3b82e5;
+    border-radius: 4px;
+    padding: 18px 25px 22px;
+    margin-bottom: 24px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.category-icon {
+    flex-shrink: 0;
+    font-size: 35px;
+}
+
+.category-title h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+
+/* =========================
+   СПИСОК РОБІТ
+========================= */
+
+.works-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 9px;
+}
+
+.work {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #17324d;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.35;
+    transition: 0.15s;
+}
+
+.work:hover {
+    color: #1769c2;
+    transform: translateX(3px);
+}
+
+.arrow {
+    flex-shrink: 0;
+    color: #91b9e6;
+    font-weight: bold;
+    font-size: 22px;
+    line-height: 1;
+}
+
+
+/* =========================
+   НЕМАЄ РЕЗУЛЬТАТІВ
+========================= */
+
+#no-results {
+    display: none;
+    width: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 30px;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+/* =========================
+   СТОРІНКА РОБОТИ
+========================= */
+
+.back {
+    display: inline-block;
+    color: #1769c2;
+    text-decoration: none;
+    margin: 5px 0 20px;
+    font-size: 15px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.work-page {
+    width: 100%;
+    background: white;
+    border: 1px solid #3b82e5;
+    border-radius: 4px;
+    padding: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.work-page-icon {
+    flex-shrink: 0;
+    font-size: 55px;
+}
+
+.work-category {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 7px;
+}
+
+.work-page h1 {
+    margin: 0 0 15px;
+    font-size: 26px;
+}
+
+.description {
+    line-height: 1.6;
+    color: #555;
+}
+
+.price-box {
+    width: 100%;
+    background: #eef7fc;
+    border: 1px solid #c9d1d6;
+    border-radius: 4px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.price-box h2 {
+    margin-top: 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.price {
+    font-size: 20px;
+}
+
+.price strong {
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   📱 ПЛАНШЕТ
+========================================================= */
+
+@media (max-width: 900px) {
+    .container {
+        width: calc(100% - 30px);
+        max-width: 730px;
+    }
+    .works-grid {
+        column-gap: 25px;
+    }
+}
+
+
+/* =========================================================
+   📱 ТЕЛЕФОН
+========================================================= */
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 20px);
+        padding-top: 10px;
+        padding-bottom: 35px;
+    }
+    /* Заголовок */
+    h1 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+    /* Пошук */
+    .search-box {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+    .search-box label {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    .input-wrapper {
+        height: 44px;
+    }
+    .input-wrapper input {
+        font-size: 16px;
+    }
+    /* Категорія */
+    .category {
+        padding: 15px;
+        margin-bottom: 16px;
+    }
+    .category-title {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .category-icon {
+        font-size: 30px;
+    }
+    .category-title h2 {
+        font-size: 16px;
+    }
+    /* Роботи */
+    .works-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+        row-gap: 7px;
+    }
+    .work {
+        width: 100%;
+        min-height: 38px;
+        padding: 4px 0;
+        font-size: 15px;
+        line-height: 1.35;
+    }
+    .arrow {
+        font-size: 20px;
+    }
+    /* Сторінка роботи */
+    .work-page {
+        padding: 18px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .work-page-icon {
+        font-size: 45px;
+    }
+    .work-page h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+    .work-category {
+        font-size: 12px;
+    }
+    .description {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+    /* Ціна */
+    .price-box {
+        padding: 18px;
+        margin-top: 15px;
+    }
+    .price-box h2 {
+        font-size: 18px;
+    }
+    .price {
+        font-size: 18px;
+    }
+    .price strong {
+        font-size: 25px;
+    }
+    /* Назад */
+    .back {
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+    /* Результатів нема */
+    #no-results {
+        padding: 25px 15px;
+        font-size: 16px;
+    }
+    /* Щоб нічого не вилазило */
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+
+/* =========================================================
+   📱 МАЛЕНЬКИЙ ТЕЛЕФОН
+========================================================= */
+
+@media (max-width: 380px) {
+    .container {
+        width: calc(100% - 14px);
+    }
+    .category {
+        padding: 12px;
+    }
+    .category-title {
+        gap: 8px;
+    }
+    .category-icon {
+        font-size: 27px;
+    }
+    .category-title h2 {
+        font-size: 15px;
+    }
+    .work {
+        font-size: 14px;
+    }
+    .work-page {
+        padding: 14px;
+    }
+    .work-page h1 {
+        font-size: 20px;
+    }
+    .price-box {
+        padding: 15px;
+    }
+}

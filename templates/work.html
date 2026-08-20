@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ work }} — ціни</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: #f5f6f8;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e4e4e4;
+            padding: 18px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #222;
+            text-decoration: none;
+        }
+        
+        .back {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        
+        .breadcrumbs {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumbs a {
+            color: #555;
+            text-decoration: none;
+        }
+        
+        h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+        }
+        
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+        
+        .search {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px 18px;
+            width: 100%;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 30px;
+        }
+        
+        .search:focus {
+            border-color: #888;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .works {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .work-card {
+            background: white;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            padding: 20px 24px;
+            transition: 0.2s;
+        }
+        
+        .work-card:hover {
+            border-color: #bbb;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transform: translateY(-1px);
+        }
+        
+        .work-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+        
+        .info {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        
+        .info-block {
+            border-left: 3px solid #ddd;
+            padding-left: 12px;
+        }
+        
+        .label {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .value {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .average {
+            font-size: 20px;
+        }
+        
+        .unit {
+            color: #888;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+        
+        .empty {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            color: #777;
+        }
+        
+        @media (max-width: 700px) {
+            .header {
+                padding: 15px;
+            }
+            .container {
+                margin-top: 25px;
+                padding: 0 12px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .work-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <a href="/" class="logo">
+                OKLOR
+            </a>
+
+            <a href="/" class="back">
+                ← Назад до всіх робіт
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="/">Головна</a> / {{ category }} / {{ work }}
+        </div>
+
+
+        <h1>{{ work }}</h1>
+
+
+        <div class="subtitle">
+            Орієнтовні ціни на {{ work.lower() }}
+        </div>
+
+
+        <input type="text" id="search" class="search" placeholder="🔍 Пошук по роботах...">
+
+
+        <div class="section-title">
+            Види робіт та ціни
+        </div>
+
+
+        <div class="works" id="works">
+
+            {% if prices %} {% for item in prices %}
+
+            <div class="work-card">
+
+                <div class="work-name">
+                    {{ item.name }}
+                </div>
+
+
+                <div class="info">
+
+                    <div class="info-block">
+
+                        <div class="label">
+                            Ціна
+                        </div>
+
+                        <div class="value average">
+
+                            {{ item.average }}
+
+                            <span class="unit">
+                                    грн/{{ item.unit }}
+                                </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %} {% else %}
+
+            <div class="empty">
+                Для цієї роботи поки немає доданих цін.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <script>
+        const search = document.getElementById("search");
+
+        search.addEventListener("input", function() {
+
+            const query = this.value.toLowerCase().trim();
+
+            document.querySelectorAll(".work-card").forEach(card => {
+
+                const name = card
+                    .querySelector(".work-name")
+                    .textContent
+                    .toLowerCase();
+
+                if (name.includes(query)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
